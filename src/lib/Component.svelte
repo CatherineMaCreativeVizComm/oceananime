@@ -21,11 +21,11 @@
         let { isDesktop, isMobile } = context.conditions;
         gsap.to(".cloud", {
           x: () => `${(Math.random() - 0.5) * (isMobile ? 15 : 10)}vw`,
-          duration: 9, 
+          duration: 12,
           ease: "sine.inOut",
           repeat: -1,
           yoyo: true,
-          repeatRefresh: true, 
+          repeatRefresh: true,
         });
 
         gsap.to(".wave1", {
@@ -151,10 +151,10 @@
         textBoxes.forEach((box) => {
           gsap.fromTo(
             box,
-            { y: isMobile ? 50 : 100 },
+            { y: isMobile ? 50 : 50 },
             {
-              y: isMobile ? -50 : -100,
-              ease: "none",
+              y: isMobile ? -100 : -150,
+              ease: "sine.inOut",
               scrollTrigger: {
                 trigger: box,
                 start: "top 95%",
@@ -172,38 +172,46 @@
           gsap.killTweensOf(sg);
 
           function fly() {
-            const isLeftToRight = (sg === ".seagull1" || sg === ".seagull3");
+            const isLeftToRight = sg === ".seagull1" || sg === ".seagull3";
             const direction = isLeftToRight ? 1 : -1;
-            
-            const startX = isLeftToRight ? (Math.random() * 20) : (80 + Math.random() * 20);
-            const endX = startX + (direction * (60 + Math.random() * 30)); 
-            
-            const startY = 70;
-            const endY = 40 + (Math.random() * 10 - 5); 
 
-            const mildRotation = isLeftToRight ? (25 + Math.random() * 10) : -(25 + Math.random() * 10);
+            const startX = isLeftToRight
+              ? Math.random() * 20
+              : 80 + Math.random() * 20;
+            const endX = startX + direction * (60 + Math.random() * 30);
+
+            const startY = 70;
+            const endY = 40 + (Math.random() * 10 - 5);
+
+            const mildRotation = isLeftToRight
+              ? 25 + Math.random() * 10
+              : -(25 + Math.random() * 10);
             const flightDuration = 8 + Math.random() * 5;
 
             const tl = gsap.timeline({
-              onComplete: fly
+              onComplete: fly,
             });
 
             tl.set(sg, {
               x: `${startX}vw`,
               y: `${startY}vh`,
               rotation: mildRotation,
-              // autoAlpha: 0, 
-              scale: gullScale, 
+              // autoAlpha: 0,
+              scale: gullScale,
               transformOrigin: "center center",
             });
 
-            tl.to(sg, {
-              x: `${endX}vw`,
-              y: `${endY}vh`,
-              scale: 0,
-              duration: flightDuration,
-              ease: "none", 
-            }, 0); 
+            tl.to(
+              sg,
+              {
+                x: `${endX}vw`,
+                y: `${endY}vh`,
+                scale: 0,
+                duration: flightDuration,
+                ease: "none",
+              },
+              0,
+            );
 
             // tl.to(sg, {
             //   autoAlpha: 1,
@@ -234,31 +242,66 @@
   <div class="parallaxBg">
     <img
       src="https://multimedia.scmp.com/infographics/news/world/article/3356851/el_nino_la_nina/images/bk2.webp"
-      class="prlBg bg2"
+      class="prlBg bg2 ds"
       alt="Background 2"
+      loading="lazy"
+    />
+    <img
+      src="https://multimedia.scmp.com/infographics/news/world/article/3356851/el_nino_la_nina/images/bk2_mb.webp"
+      class="prlBg bg2 mb"
+      alt="Background 2"
+      loading="lazy"
     />
     <img
       src="https://multimedia.scmp.com/infographics/news/world/article/3356851/el_nino_la_nina/images/bk3.webp"
-      class="prlBg bg3"
+      class="prlBg bg3 ds"
       alt="Background 3"
+      loading="lazy"
+    />
+    <img
+      src="https://multimedia.scmp.com/infographics/news/world/article/3356851/el_nino_la_nina/images/bk3_mb.webp"
+      class="prlBg bg3 mb"
+      alt="Background 3"
+      loading="lazy"
     />
   </div>
 
   <div class="clouds">
     <img
       src="https://multimedia.scmp.com/infographics/news/world/article/3356851/el_nino_la_nina/images/cloud1.webp"
-      class="cloud cloud1"
+      class="cloud cloud1 ds"
       alt="Cloud 1"
+      loading="lazy"
+    />
+    <img
+      src="https://multimedia.scmp.com/infographics/news/world/article/3356851/el_nino_la_nina/images/cloud1_mb.webp"
+      class="cloud cloud1 mb"
+      alt="Cloud 1"
+      loading="lazy"
     />
     <img
       src="https://multimedia.scmp.com/infographics/news/world/article/3356851/el_nino_la_nina/images/cloud2.webp"
-      class="cloud cloud2"
+      class="cloud cloud2 ds"
       alt="Cloud 2"
+      loading="lazy"
+    />
+    <img
+      src="https://multimedia.scmp.com/infographics/news/world/article/3356851/el_nino_la_nina/images/cloud2_mb.webp"
+      class="cloud cloud2 mb"
+      alt="Cloud 2"
+      loading="lazy"
     />
     <img
       src="https://multimedia.scmp.com/infographics/news/world/article/3356851/el_nino_la_nina/images/cloud3.webp"
-      class="cloud cloud3"
+      class="cloud cloud3 ds"
       alt="Cloud 3"
+      loading="lazy"
+    />
+    <img
+      src="https://multimedia.scmp.com/infographics/news/world/article/3356851/el_nino_la_nina/images/cloud3_mb.webp"
+      class="cloud cloud3 mb"
+      alt="Cloud 3"
+      loading="lazy"
     />
   </div>
 
@@ -267,92 +310,187 @@
       src="https://multimedia.scmp.com/infographics/news/world/article/3356851/el_nino_la_nina/images/sg1.png"
       class="seagull seagull1"
       alt="Seagull 1"
+      loading="lazy"
     />
     <img
       src="https://multimedia.scmp.com/infographics/news/world/article/3356851/el_nino_la_nina/images/sg2.png"
       class="seagull seagull2"
       alt="Seagull 2"
+      loading="lazy"
     />
     <img
       src="https://multimedia.scmp.com/infographics/news/world/article/3356851/el_nino_la_nina/images/sg3.png"
       class="seagull seagull3"
       alt="Seagull 3"
+      loading="lazy"
     />
   </div>
 
   <div class="waves">
     <img
       src="https://multimedia.scmp.com/infographics/news/world/article/3356851/el_nino_la_nina/images/bk1.webp"
-      class="wave wave3"
+      class="wave wave3 ds"
       alt="Background 1"
+      loading="lazy"
     />
     <img
-      src="https://multimedia.scmp.com/infographics/news/world/article/3356851/el_nino_la_nina/images/wave2.png"
-      class="wave wave2"
+      src="https://multimedia.scmp.com/infographics/news/world/article/3356851/el_nino_la_nina/images/bk1_mb.webp"
+      class="wave wave3 mb"
+      alt="Background 1"
+      loading="lazy"
+    />
+    <img
+      src="https://multimedia.scmp.com/infographics/news/world/article/3356851/el_nino_la_nina/images/wave2.webp"
+      class="wave wave2 ds"
       alt="Wave 2"
+      loading="lazy"
+    />
+    <img
+      src="https://multimedia.scmp.com/infographics/news/world/article/3356851/el_nino_la_nina/images/wave2_mb.webp"
+      class="wave wave2 mb"
+      alt="Wave 2"
+      loading="lazy"
     />
     <img
       src="https://multimedia.scmp.com/infographics/news/world/article/3356851/el_nino_la_nina/images/sun.png"
       class="sun"
       alt="Sun"
+      loading="lazy"
     />
     <img
       src="https://multimedia.scmp.com/infographics/news/world/article/3356851/el_nino_la_nina/images/boat.png"
-      class="boat"
+      class="boat ds"
       alt="Boat"
+      loading="lazy"
     />
     <img
       src="https://multimedia.scmp.com/infographics/news/world/article/3356851/el_nino_la_nina/images/net.png"
-      class="net"
+      class="net ds"
       alt="Net"
+      loading="lazy"
     />
     <img
       src="https://multimedia.scmp.com/infographics/news/world/article/3356851/el_nino_la_nina/images/wave1.png"
-      class="wave wave1"
+      class="wave wave1 ds"
       alt="Wave 1"
+      loading="lazy"
+    />
+    <img
+      src="https://multimedia.scmp.com/infographics/news/world/article/3356851/el_nino_la_nina/images/boat_mb.webp"
+      class="boat mb"
+      alt="Boat"
+      loading="lazy"
+    />
+    <img
+      src="https://multimedia.scmp.com/infographics/news/world/article/3356851/el_nino_la_nina/images/net_mb.webp"
+      class="net mb"
+      alt="Net"
+      loading="lazy"
+    />
+    <img
+      src="https://multimedia.scmp.com/infographics/news/world/article/3356851/el_nino_la_nina/images/wave1_mb.webp"
+      class="wave wave1 mb"
+      alt="Wave 1"
+      loading="lazy"
     />
   </div>
 
   <div class="fishes">
     <img
       src="https://multimedia.scmp.com/infographics/news/world/article/3356851/el_nino_la_nina/images/fish8.webp"
-      class="fish fish1"
+      class="fish fish1 ds"
       alt="Fish 1"
+      loading="lazy"
     />
     <img
       src="https://multimedia.scmp.com/infographics/news/world/article/3356851/el_nino_la_nina/images/fish2.webp"
-      class="fish fish2"
+      class="fish fish2 ds"
       alt="Fish 2"
+      loading="lazy"
     />
     <img
       src="https://multimedia.scmp.com/infographics/news/world/article/3356851/el_nino_la_nina/images/fish3.webp"
-      class="fish fish3"
+      class="fish fish3 ds"
       alt="Fish 3"
+      loading="lazy"
     />
     <img
       src="https://multimedia.scmp.com/infographics/news/world/article/3356851/el_nino_la_nina/images/fish4.webp"
-      class="fish fish4"
+      class="fish fish4 ds"
       alt="Fish 4"
+      loading="lazy"
     />
     <img
       src="https://multimedia.scmp.com/infographics/news/world/article/3356851/el_nino_la_nina/images/fish5.webp"
-      class="fish fish5"
+      class="fish fish5 ds"
       alt="Fish 5"
+      loading="lazy"
     />
     <img
       src="https://multimedia.scmp.com/infographics/news/world/article/3356851/el_nino_la_nina/images/fish6.webp"
-      class="fish fish6"
+      class="fish fish6 ds"
       alt="Fish 6"
+      loading="lazy"
     />
     <img
       src="https://multimedia.scmp.com/infographics/news/world/article/3356851/el_nino_la_nina/images/fish7.webp"
       class="fish fish7"
       alt="Fish 7"
+      loading="lazy"
     />
     <img
       src="https://multimedia.scmp.com/infographics/news/world/article/3356851/el_nino_la_nina/images/fish1.webp"
-      class="fish fish1"
+      class="fish fish1 ds"
       alt="Fish 8"
+      loading="lazy"
+    />
+    <img
+      src="https://multimedia.scmp.com/infographics/news/world/article/3356851/el_nino_la_nina/images/fish8_mb.webp"
+      class="fish fish1 mb"
+      alt="Fish 1"
+      loading="lazy"
+    />
+    <img
+      src="https://multimedia.scmp.com/infographics/news/world/article/3356851/el_nino_la_nina/images/fish2_mb.webp"
+      class="fish fish2 mb"
+      alt="Fish 2"
+      loading="lazy"
+    />
+    <img
+      src="https://multimedia.scmp.com/infographics/news/world/article/3356851/el_nino_la_nina/images/fish3_mb.webp"
+      class="fish fish3 mb"
+      alt="Fish 3"
+      loading="lazy"
+    />
+    <!-- <img
+      src="https://multimedia.scmp.com/infographics/news/world/article/3356851/el_nino_la_nina/images/fish4_mb.webp"
+      class="fish fish4 mb"
+      alt="Fish 4"
+      loading="lazy"
+    /> -->
+    <img
+      src="https://multimedia.scmp.com/infographics/news/world/article/3356851/el_nino_la_nina/images/fish5_mb.webp"
+      class="fish fish5 mb"
+      alt="Fish 5"
+      loading="lazy"
+    />
+    <img
+      src="https://multimedia.scmp.com/infographics/news/world/article/3356851/el_nino_la_nina/images/fish6_mb.webp"
+      class="fish fish6_mb mb"
+      alt="Fish 6"
+      loading="lazy"
+    />
+    <img
+      src="https://multimedia.scmp.com/infographics/news/world/article/3356851/el_nino_la_nina/images/fish7_mb.webp"
+      class="fish fish7 mb"
+      alt="Fish 7"
+      loading="lazy"
+    />
+    <img
+      src="https://multimedia.scmp.com/infographics/news/world/article/3356851/el_nino_la_nina/images/fish1_mb.webp"
+      class="fish fish1 mb"
+      alt="Fish 8"
+      loading="lazy"
     />
   </div>
 
@@ -364,15 +502,24 @@
     </div>
     <div class="textBx">
       The culprit lurked beneath, where a massive surge of abnormally warm,
-      nutrient-poor water had caused these fish stocks to drop sharply.
-      Because this warming always peaked around December near Christmas, they
-      called it El Nino (Spanish for “The Christ Child”).
+      nutrient-poor water had caused these fish stocks to drop sharply. Because
+      this warming always peaked around December near Christmas, they called it <i
+        >El Nino</i
+      > (Spanish for “The Christ Child”).
     </div>
     <div class="textBx">
       Today, that name refers to the warm phase of a massive Pacific climate
       oscillation that re-emerges every two to seven years and lasts up to a
       year. By warming the equatorial Pacific like a fever, El Nino unleashes a
       domino effect with consequences for weather around the globe.
+    </div>
+    <div class="textBx duk">
+      <!-- <strong>&#x2197</strong><br /><br /> -->
+      <strong>DID YOU KNOW?</strong><br />Peru is the world’s top producer of
+      fishmeal, generating about a third of global exports. Anchovies, the core
+      ingredient, are processed into high-protein feed for European aquaculture
+      and Asian livestock. When El Nino disrupts anchovy populations, it impacts
+      food production systems worldwide.
     </div>
   </div>
 </section>
@@ -391,15 +538,18 @@
     padding: 0;
     box-sizing: border-box;
     font-family: "Barlow Semi Condensed", sans-serif;
-    font-size: 1.2rem;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.3;
   }
 
   .wrapperCtn {
     position: relative;
     width: 100%;
     height: 100%;
-    min-height: 220vh;
-    background-color: #153b65;
+    max-height: 340vh;
+    min-height: 260vh;
+    background-color: #21425e;
     overflow: hidden;
   }
 
@@ -473,10 +623,10 @@
     left: 50%;
     transform: translateX(-50%);
     z-index: 7;
-    top: 45vh; 
+    top: 40vh;
   }
 
-  .wave2{
+  .wave2 {
     position: relative;
     width: 100%;
     object-fit: contain;
@@ -525,7 +675,7 @@
 
   .fishes {
     position: relative;
-    top: 66vh; 
+    top: 100vh;
     left: 50%;
     transform: translateX(-50%);
     z-index: 9;
@@ -538,7 +688,7 @@
     object-position: top center;
   }
 
-  .seagulls{
+  .seagulls {
     position: relative;
     top: 0;
     left: 0;
@@ -555,78 +705,149 @@
 
   .content {
     position: absolute;
-    top: 100vh;
+    top: 110vh;
     width: 100%;
     display: flex;
     flex-direction: column;
-    gap: 30vh;
+    gap: 20vh;
     align-items: center;
     pointer-events: none;
     z-index: 10;
   }
 
   .textBx {
-    background: #1b4674;
+    background: #edecebea;
     border-radius: 0.5rem;
     width: 60%;
     max-width: 400px;
     padding: 12px 16px;
-    color: #fff;
-    box-shadow: 0px 0px 6px 2px rgba(0, 0, 0, 0.2);
+    color: #000000;
+    box-shadow: 0px 0px 4px 2px rgba(0, 0, 0, 0.2);
+  }
+  .textBx strong {
+    font-weight: 500;
   }
 
-  @media (min-width: 1920px) {
+  .duk {
+    background: none;
+    box-shadow: none;
+    color: #ffffff;
+    margin-top: 20vh;
+  }
+
+  @media (min-width: 1800px) {
     .wrapperCtn {
-      min-height: 240vh; 
+      min-height: 300vh;
     }
   }
 
-  @media (max-width: 1200px) {
+  @media (max-width: 1400px) {
     .wrapperCtn {
-      min-height: 160vh; 
+      min-height: 260vh;
+    }
+    .seagull {
+      width: 40px;
+    }
+  }
+
+  .mb {
+    display: none;
+  }
+
+  .ds {
+    display: block;
+  }
+
+  @media (max-width: 1100px) {
+    .mb {
+      display: block;
+    }
+
+    .ds {
+      display: none;
+    }
+    .wrapperCtn {
+      /* max-height: 180vh; */
+      min-height: 200vh;
     }
     .cloud {
-      width: 140%;
+      top: 50px;
     }
-    .cloud1 {
-      left: -20%;
+    .waves {
+      top: 50vh;
     }
-    .cloud2 {
-      left: 0%;
+    .wave3 {
+      top: -10vh;
     }
-    .cloud3 {
-      left: 0%;
+    .seagulls {
+      top: -30vh;
     }
-    .fish {
-      width: 120%;
+    .fishes {
+      top: 90vh;
+    }
+    .wave1,
+    .boat,
+    .net,
+    .sun {
+      scale: 3;
+      top: 1.5vh;
+    }
+    .sun {
+      top: -4vh;
     }
     .content {
       top: 75vh;
-      gap: 20vh;
+      gap: 15vh;
+    }
+    .textBx {
+      width: 60%;
+      max-width: 400px;
+    }
+    .fishes {
+      top: 120vh;
+    }
+    .duk {
+      margin-top: 15vh;
     }
   }
 
   @media (max-width: 580px) {
     .wrapperCtn {
-      min-height: 140vh; 
-    }
+      min-height: 180vh;
+    } 
+    /* .clouds{
+      margin-top: 5vh;
+    } */
     .waves {
-      top: 30vh; 
-      width: 150vw;
+      top: 40vh;
     }
-    .fishes {
-      top: 50vh; 
+    .wave3 {
+      top: -8vh;
     }
+    .wave1,
+    .boat,
+    .net,
+    .sun {
+      scale: 3.5;
+      top: 1vh;
+    }
+    .sun {
+      top: -6vh;
+    }
+
     .content {
-      top: 65vh;
+      top: 60vh;
       gap: 15vh;
     }
     .textBx {
       width: 90%;
-      max-width: 600px;
+      font-size: 14px;
+      max-width: 300px;
+      padding: 8px 12px;
+      line-height: 1.2;
     }
-    .seagulls{
-      top: -30vh;
+    .duk {
+      margin-top: 10vh;
     }
   }
 </style>
